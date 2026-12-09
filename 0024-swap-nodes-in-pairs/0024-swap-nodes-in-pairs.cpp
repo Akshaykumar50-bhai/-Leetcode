@@ -10,33 +10,12 @@
  */
 class Solution {
 public:
-    int val = 1;
     ListNode* swapPairs(ListNode* head) {
-         if(head == nullptr || head->next == nullptr  ) return head;
-        
-        if(val == 1){
-         ListNode* temp = head;
-         ListNode* curr = temp->next;
-         
-         temp->next = temp->next->next;
-         curr->next = temp;
-         head = curr;
-         val++;
-         swapPairs(temp);
-          }
-          else{
-            if(head->next->next == nullptr) return head;
-            ListNode* temp = head->next;
-            ListNode* curr = temp->next;
+        if(head == nullptr || head->next == nullptr) return head;
 
-             temp->next = temp->next->next;
-            curr->next = temp;
-             head->next = curr;
-             swapPairs(temp);
-          }
-         
-          
-         return head;
-         
-              }
+        ListNode*temp = head->next;
+        head->next = swapPairs(temp->next);
+        temp->next = head;
+        return temp;
+    }
 };
