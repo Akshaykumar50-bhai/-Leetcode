@@ -11,16 +11,15 @@
  */
 class Solution {
 public:
-    void preorder(TreeNode* root,vector<int>& res){
-        if(root == NULL) return;
-        preorder(root->left,res);
-        res.push_back(root->val);
-        preorder(root->right,res);
+    void inorder(TreeNode* root , vector<int>& arr){
+        if(root == nullptr) return;
+        if(root->left != nullptr ) inorder(root->left,arr);
+         arr.push_back(root->val);
+        if(root->right != nullptr)inorder(root->right,arr);
     }
     vector<int> inorderTraversal(TreeNode* root) {
-        TreeNode* temp = root;
-        vector<int> res;
-        preorder(root,res);
-        return res;
+      vector<int>arr;
+      inorder(root,arr);
+      return arr;
     }
 };
